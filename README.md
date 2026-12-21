@@ -9,39 +9,22 @@ Perfect for proxy printing, deck customization, cube design, or just collecting 
 
 Built with PySide6 and powered by Scryfall.
 
-## Features
-- 🖼️ Browse **every printing** of any Magic card
-- 🔍 Filter by border, frame, art style, and more
-- ⌨️ Full keyboard navigation for fast selection
-- 💾 Local cache – works offline after first load
-- 📥 Batch download selected images (PNG/JPG)
-- ↔️ Compare all versions side‑by‑side
-- 🌐 English/中文 UI language support
-- 🧩 Token query helper (supports shorthand like `Human 1/1`)
+## Download for Windows
 
-## What’s New in v2.0.4
-- ✅ Fixed startup crash (`MainWindow` initialization order issue)
-- ✅ Added token query guide under the token input box
-- ✅ Token shorthand normalization:
-  - `Human 1/1` → `type:token Human pow=1 tou=1`
-  - `cat 2/2` → `type:token cat pow=2 tou=2`
-  - `treasure` → `type:token treasure`
-- ✅ Added language selector on the first screen
-- ✅ First-screen language label now intentionally flips to make switching easier:
-  - English UI: `语言：English`
-  - Chinese UI: `Language: 中文`
+[Get the latest Windows x64 executable](https://github.com/sk90y/mtg-art-picker/releases/latest/download/MTG-Art-Picker-Windows-x64.exe) · [Release notes and checksums](https://github.com/sk90y/mtg-art-picker/releases/latest)
 
-Perfect for:
+Download **MTG-Art-Picker-Windows-x64.exe** from the release assets and double-click it. Python and Qt are bundled. The first launch may take a few seconds. The source archives are for developers.
 
-- Proxy printing
-- Deck customization
-- Collectors choosing favorite artwork
-- Cube design
-- MTG enthusiasts
+To verify the download, run `Get-FileHash .\MTG-Art-Picker-Windows-x64.exe -Algorithm SHA256` in PowerShell and compare the result with the release's `.sha256` file.
 
-Built with PySide6 and powered by Scryfall.
+## What's new in v3.0.0
 
----
+- Rank preferred sets by dragging them into order. Rank borderless, full art, extended art, showcase, traditional frames and release date within each group.
+- Hide repeated artwork, pin up to four printings for comparison, flip double-faced cards, and review the deck in a grid.
+- Detect tokens and game aids, see which cards generate them, edit quantities and searches, and mark tokens you already own.
+- Search and update a deck without losing unchanged selections. Duplicate projects or rename their display titles.
+- Preload upcoming cards, keep a local database in each project and reuse cached images from available recent projects.
+- Resume interrupted downloads, verify files and export a gallery, decklists and optional A4 print sheets.
 
 ## 🤔 Why I Built This
 
@@ -53,60 +36,38 @@ So I made MTG Art Picker: **fast navigation, minimal clicks, all in one place.**
 
 ---
 
-# 🚀 DOWNLOAD (MOST USERS — NO PYTHON REQUIRED)
+## Quick start
 
-## 👉 IMPORTANT: GO TO **RELEASES** AND DOWNLOAD THE ZIP FILE
+1. Create a project in a new folder or browse to a folder containing `project.json`. Opening a v2 project makes backup copies of its original project and selection files.
+2. Paste one entry per line, such as `2x Arcane Signet`, or import a TXT or CSV decklist. The background scan counts each distinct card or token query once per set.
+3. Press **S** to choose sets and arrange priorities. Other sets remain available. If a filter removes every match, the app shows a warning and displays unfiltered results. Check any approximate name matches before choosing.
+4. Press **T** to review suggested tokens, such as `1/1 white Soldier with lifelink`. Quantities and pairings are suggestions. Check which tokens need to be in play together.
+5. Browse with the arrow keys and press **↓** to choose a printing. Selections are manual. Press **D** to export selected entries.
 
-Click here:
+## Keyboard shortcuts
 
-👉 Releases page: [https://github.com/sk90y/mtg-art-picker/releases](https://github.com/sk90y/mtg-art-picker/releases)
+| Keys | Action |
+| --- | --- |
+| ← / → | Browse printings |
+| ↑ / ↓ | Previous entry / choose and advance |
+| Shift + ↓ | Skip this entry |
+| A / 0 | Preview the top-ranked printing / toggle all printings |
+| S / T | Preferred sets / token manager |
+| Space / F | Fullscreen preview / flip |
+| C / V | Compare pinned printings / deck overview |
+| Ctrl + F / G | Find an entry / go to its number |
+| Ctrl + Z or U / Ctrl + Y | Undo / redo |
+| Backspace | Clear selection |
+| R / O | Retry / open on Scryfall |
+| D / ? | Download / help |
 
-👉 Direct download (v2.0.4):
-`https://github.com/sk90y/mtg-art-picker/releases/download/v2.0.4/art.picker.2.0.4.zip`
+## Projects and exports
 
-Then:
+Keep `project.json` and `selections.json` with your deck. The **Cache** panel controls offline mode, preloading and image reuse. Uncached cards require an internet connection. Large decks may download Scryfall's compressed catalogue into the project cache. Clearing the cache reduces offline coverage.
 
-1. Download **art.picker.2.0.4.zip**
-2. Right-click → **Extract All**
-3. Open the folder
-4. Double-click **CLICK THIS TO RUN.bat**
+**Download** saves to `DOWNLOADED IMAGES HERE` in the project. Cards and tokens go into separate folders with their reverse faces in `Backs`. Keep `verified.json` to resume exports. Check `Missing images.csv` for unresolved entries or reduced image quality. For duplex sheets, print at actual size and flip on the long edge.
 
-✅ No installation required  
-✅ Works on Windows 10 / 11  
-✅ Python NOT needed  
-
-If Windows shows **“Protected your PC”**:
-
-- Click **More info**
-- Click **Run anyway**
-
----
-
-# ✨ What This Tool Does
-
-This tool helps Magic players:
-
-- Load decklists
-- Browse all card printings from Scryfall
-- Compare artwork visually
-- Filter styles and versions
-- Select preferred art
-- Batch download/export card images
-
----
-
-# 🧙 Who This Tool Is For
-
-Magic: The Gathering players who want:
-
-- High-quality proxy images
-- Easy art comparison
-- Fast bulk downloads
-- A simple desktop app without coding
-
----
-
-# 🖥 Screenshots
+## Earlier interface screenshots (v2)
 
 <img width="392" height="263" alt="image" src="https://github.com/user-attachments/assets/25164f8d-256a-4e42-a6e2-9c40a3c1ee2d" />
 <img width="844" height="677" alt="image" src="https://github.com/user-attachments/assets/6129ee66-0433-4386-a15f-f0dbf89d8961" />
@@ -114,97 +75,6 @@ Magic: The Gathering players who want:
 <img width="2298" height="1277" alt="Screenshot 2026-02-26 184915" src="https://github.com/user-attachments/assets/14e1989e-7b79-4e81-b803-5497cc6c0452" />
 <img width="304" height="197" alt="Screenshot 2026-02-26 184945" src="https://github.com/user-attachments/assets/78227d1e-2f06-4c77-ba80-594ed978d1c5" />
 <img width="1142" height="670" alt="Screenshot 2026-02-26 185118" src="https://github.com/user-attachments/assets/a4779367-c0fb-4c25-9e4a-461e42bc1e2b" />
-
----
-
-## 📖 How to Use MTG Art Picker Efficiently
-
-### 1. Starting a Project
-
-- **New Project** – Choose a folder to store your project (selections and cache). Paste a decklist (one card per line, quantities like `2x Arcane Signet` are fine). You can also paste **token queries** in the token box (for example: `Human 1/1`, `treasure`, `cat 2/2`). The app converts shorthand and auto-adds `type:token` when needed.  
-  **Important:** If you are copying from **Moxfield**, use **“Copy as Plain Text”** (or similar) to get just the card names. The tool is not designed to read Moxfield’s formatted output that includes set codes and collector numbers – the app will generate the print numbers based on **your** choices later.
-
-  **Moxfield click path (recommended):**
-  1. Click the **three dots** (`More`) in your deck page.
-  2. Click **Export**.
-  3. Click **Copy Plain Text**.
-  
-  <img width="439" height="305" alt="image" src="https://github.com/user-attachments/assets/a03af662-a8b8-4d6c-acfa-fdc563b35a18" />
-
-  ⚠️ Do **not** use export formats that include set code + collector number (for example, `Abyssal Gatekeeper (WTH) 59`). Those lines can fail exact-name lookup.
-- **Continue Project** – Pick a recent project to resume where you left off.
-- **Browse…** – Open any existing project folder.
-
-### 2. Interface Overview
-
-- **Left panel** – List of cards in your deck. ✅ marks selected cards.  
-- **Top bar** – Filter controls to narrow down printings.  
-- **Right panel** – Large preview of the current printing.  
-- **Bottom scroll area** – Thumbnails of all printings (newest first).  
-
-### 3. Filters Explained
-
-Filters apply to **every card** in your deck (except when using **0** – see below). They are saved with your project.
-
-- **Prefer borderless (fallback)** – When border is set to “Any”, this tries borderless first. If none exist, falls back to your other filters.  
-- **Border** – `Any`, `Borderless`, `Black`, `White`, `Silver` (matches Scryfall’s `border:` syntax).  
-- **Frame** – The card frame year: `1993`, `1997`, `2003`, `2015`, `Future`.  
-- **Frame effect** – Special frames: `legendary`, `colorshifted`, `tombstone`, `enchantment`.  
-- **Full art (is:full)** – Cards with extended or full‑bleed art.  
-- **Hi-res (is:hires)** – Cards that Scryfall marks as high‑resolution (usually newer, sharper scans).  
-- **Default (is:default)** – The “default” printing of a card (often the original or most common version).  
-- **Atypical (is:atypical)** – Cards with unusual layouts (e.g., double‑faced, split cards).  
-- **Exclude UB (not:universesbeyond)** – Hide Universes Beyond printings (like Lord of the Rings, Warhammer, etc.).  
-- **Stamp** – The holofoil stamp type: `oval`, `acorn`, `triangle`, `arena`.  
-
-**Tip:** Start with loose filters, then tighten as needed. If no printings appear, try clearing some filters.
-
-**More Infromation about Scryfall’s syntax at: https://scryfall.com/docs/syntax**
-
-### 4. Keyboard Shortcuts (Master These!)
-
-| Key              | Action                                                                 |
-|------------------|------------------------------------------------------------------------|
-| **↑ / ↓**        | Move to previous / next card. **↓ also selects the current printing** (see below). |
-| **← / →**        | Cycle through printings for the current card.                         |
-| **0**            | **Toggle ALL PRINTS mode for THIS CARD only.** Ignores global filters and shows every printing of the card. Great for when you want to see everything, even if it doesn’t match your usual filters. |
-| **U**            | Undo the last selection change (multiple steps).                       |
-| **Backspace**    | Clear the selection for the current card.                              |
-| **D**            | Download all selected images (you’ll be warned if some cards are unselected). |
-| **G**            | Jump to a specific card number.                                        |
-| **O**            | Open the current printing’s Scryfall page in your browser.            |
-| **?**            | Show this help screen.                                                 |
-
-### 5. Selecting Artwork
-
-1. Use **← / →** or **click a thumbnail** to browse printings.  
-2. When you see the art you want, press **↓** (Down arrow) – this **selects** that printing and automatically moves to the next card.  
-   - The card in the left list will show a ✅ with the set and collector number.  
-3. If you change your mind later, revisit the card, pick another printing, and press **↓** again – it overwrites the selection.  
-
-The **blue border** highlights the currently viewed printing; **green border** marks the selected one.
-
-### 6. Downloading Images
-
-- Press **D** (or click the Download button).  
-- If you haven’t selected every card, the app will ask if you want to download only the selected ones.  
-- Choose an output folder. Images are saved as:  
-  `Card Name [SET Collector#].png` (if PNG available) or `.jpg`.  
-- You can cancel during download; already saved files remain.
-
-All downloaded images are the **highest quality** available (PNG if Scryfall provides it, otherwise large JPG).
-
-### 7. Project & Cache
-
-Your project folder contains:
-
-- `project.json` – deck list, current index, active printings, filters.  
-- `selections.json` – your chosen printings for each card.  
-- `cache/` – metadata and images saved locally. This speeds up future sessions and allows offline browsing of previously fetched cards.
-
-You can close the app anytime and **Continue Project** later – everything is restored.
-
-
 
 ---
 

@@ -2,71 +2,104 @@ name: Build Windows EXE
 
 on:
   push:
-    branches: [ main ]
-    tags:
-      - "v*"
+    branches: [main]
+    tags: ["v*"]
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
     runs-on: windows-latest
-
+    timeout-minutes: 20
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          architecture: x64
 
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install requests PySide6 shiboken6 pyinstaller
+      - name: Install packaging dependencies
+        run: python -m pip install requests PySide6-Essentials pyinstaller
 
-      - name: Build EXE (PyInstaller)
+      - name: Check the application version
+        id: version
         shell: pwsh
         run: |
-          pyinstaller --noconfirm --clean `
-            --name "MTG Art Picker" `
-            --onedir --windowed `
-            --collect-all PySide6 `
-            mtg_art_picker.py
+          $v = python -c "import mtg_art_picker as app; print(app.__version__)"
+          if ($LASTEXITCODE -or $v -notmatch '^\d+\.\d+\.\d+$') { throw "Bad application version" }
+          if ($env:GITHUB_REF_TYPE -eq "tag" -and $env:GITHUB_REF_NAME -ne "v$v") {
+            throw "The tag and application version differ"
+          }
+          "version=$v" >> $env:GITHUB_OUTPUT
 
-      - name: Prepare release folder + launcher
+      - name: Build standalone Windows x64 executable
+        run: python -m PyInstaller --noconfirm --clean --onefile --windowed --noupx --name MTG-Art-Picker-Windows-x64 mtg_art_picker.py
+
+      - name: Open and close the packaged start dialog
+        run: python .github/scripts/check_windows.py dist/MTG-Art-Picker-Windows-x64.exe
+
+      - name: Generate SHA-256
         shell: pwsh
+        working-directory: dist
         run: |
-          New-Item -ItemType Directory -Force -Path release | Out-Null
+          $file = "MTG-Art-Picker-Windows-x64.exe"
+          $hash = (Get-FileHash -Algorithm SHA256 $file).Hash.ToLowerInvariant()
+          "$hash  $file" | Set-Content -Encoding ascii "$file.sha256"
+          "SHA-256 $hash" >> $env:GITHUB_STEP_SUMMARY
 
-          # Copy the built app folder into a clean staging folder
-          Copy-Item -Recurse -Force "dist\MTG Art Picker" "release\MTG Art Picker"
-
-          # Create launcher BAT (no here-strings, avoids YAML indentation issues)
-          $batPath = "release\CLICK THIS TO RUN.bat"
-          Set-Content -Encoding ASCII -Path $batPath -Value "@echo off"
-          Add-Content -Encoding ASCII -Path $batPath -Value "setlocal"
-          Add-Content -Encoding ASCII -Path $batPath -Value "cd /d ""%~dp0"""
-          Add-Content -Encoding ASCII -Path $batPath -Value "start """" ""%~dp0MTG Art Picker\MTG Art Picker.exe"""
-
-      - name: Create ZIP
-        shell: pwsh
-        run: |
-          if (Test-Path "MTG_Art_Picker_Windows.zip") { Remove-Item "MTG_Art_Picker_Windows.zip" -Force }
-          Compress-Archive -Path "release\*" -DestinationPath "MTG_Art_Picker_Windows.zip"
-
-      - name: Upload Artifact (Actions tab)
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
-          name: MTG_Art_Picker_Windows
-          path: MTG_Art_Picker_Windows.zip
+          name: MTG-Art-Picker-Windows-x64
+          path: |
+            dist/*.exe
+            dist/*.sha256
+          if-no-files-found: error
 
-      - name: Publish Release (only on tags)
-        if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
+  publish:
+    needs: build
+    # Bootstrap this release on the merge. Later versions use explicit v* tags.
+    if: >-
+      github.event_name == 'push' &&
+      (startsWith(github.ref, 'refs/tags/v') ||
+       (github.ref == 'refs/heads/main' && needs.build.outputs.version == '3.0.0'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency: windows-release-${{ needs.build.outputs.version }}
+    steps:
+      - uses: actions/download-artifact@v4
         with:
-          files: MTG_Art_Picker_Windows.zip
-          generate_release_notes: true
+          name: MTG-Art-Picker-Windows-x64
+          path: dist
+      - name: Publish and verify the Windows download
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: v${{ needs.build.outputs.version }}
+        run: |
+          set -euo pipefail
+          file=MTG-Art-Picker-Windows-x64.exe
+          sha256sum -c "$file.sha256"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists. Keeping the published assets."
+            exit 0
+          fi
+          if [[ "$GITHUB_REF_TYPE" == branch ]] && gh api "repos/$GH_REPO/git/ref/tags/$TAG" >/dev/null 2>&1; then
+            echo "A tag already exists. Refusing to publish a possibly different commit."
+            exit 1
+          fi
+          gh release create "$TAG" "$file" "$file.sha256" --target "$GITHUB_SHA" \
+            --title "MTG Art Picker $TAG" --generate-notes \
+            --notes "Download **$file** for 64-bit Windows. Run the executable directly. Python is bundled. The matching .sha256 file contains the checksum."
+          mkdir verify
+          gh release download "$TAG" --pattern "$file" --dir verify
+          cmp "$file" "verify/$file"
+          echo "Verified the published executable against the tested build." >> "$GITHUB_STEP_SUMMARY"
