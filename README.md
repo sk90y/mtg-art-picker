@@ -1,124 +1,164 @@
-# MTG Art Picker — Magic: The Gathering Art Downloader
+# MTG Art Picker
 
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
-[![Release](https://img.shields.io/github/v/release/sk90y/mtg-art-picker)](https://github.com/sk90y/mtg-art-picker/releases)
-[![Downloads](https://img.shields.io/github/downloads/sk90y/mtg-art-picker/total)](https://github.com/sk90y/mtg-art-picker/releases)
+[![Latest release](https://img.shields.io/github/v/release/sk90y/mtg-art-picker?style=flat-square&color=14685e)](https://github.com/sk90y/mtg-art-picker/releases/latest)
+[![Windows x64](https://img.shields.io/badge/Windows-x64-176cb4?style=flat-square)](https://github.com/sk90y/mtg-art-picker/releases/latest/download/MTG-Art-Picker-Windows-x64.exe)
+[![Release asset downloads](https://img.shields.io/github/downloads/sk90y/mtg-art-picker/total?style=flat-square&label=asset%20downloads)](https://github.com/sk90y/mtg-art-picker/releases)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square)](#run-from-source)
 
-MTG Art Picker is a fast desktop tool for Magic: The Gathering players to browse, compare, and download card artwork using the **Scryfall API**.  
-Perfect for proxy printing, deck customization, cube design, or just collecting your favorite art.
+Pick a printing for every card in your Magic: The Gathering deck. Browse Scryfall artwork with the arrow keys, compare editions side by side, and download your picks with tokens in their own folder.
 
-Built with PySide6 and powered by Scryfall.
+**[Download for Windows x64](https://github.com/sk90y/mtg-art-picker/releases/latest/download/MTG-Art-Picker-Windows-x64.exe)** · [Release notes](https://github.com/sk90y/mtg-art-picker/releases/latest) · [SHA-256 checksum](https://github.com/sk90y/mtg-art-picker/releases/latest/download/MTG-Art-Picker-Windows-x64.exe.sha256)
 
-## Download for Windows
+Double-click `MTG-Art-Picker-Windows-x64.exe` to start. Python and Qt are bundled. The first launch may take a few seconds.
 
-[Get the latest Windows x64 executable](https://github.com/sk90y/mtg-art-picker/releases/latest/download/MTG-Art-Picker-Windows-x64.exe) · [Release notes and checksums](https://github.com/sk90y/mtg-art-picker/releases/latest)
+![MTG Art Picker v3.0.0 showing six printings of Gandalf the White and a Middle-earth deck in the sidebar](docs/images/picker.webp)
 
-Download **MTG-Art-Picker-Windows-x64.exe** from the release assets and double-click it. Python and Qt are bundled. The first launch may take a few seconds. The source archives are for developers.
-
-To verify the download, run `Get-FileHash .\MTG-Art-Picker-Windows-x64.exe -Algorithm SHA256` in PowerShell and compare the result with the release's `.sha256` file.
-
-## What's new in v3.0.0
-
-- Rank preferred sets by dragging them into order. Rank borderless, full art, extended art, showcase, traditional frames and release date within each group.
-- Hide repeated artwork, pin up to four printings for comparison, flip double-faced cards, and review the deck in a grid.
-- Detect tokens and game aids, see which cards generate them, edit quantities and searches, and mark tokens you already own.
-- Search and update a deck without losing unchanged selections. Duplicate projects or rename their display titles.
-- Preload upcoming cards, keep a local database in each project and reuse cached images from available recent projects.
-- Resume interrupted downloads, verify files and export a gallery, decklists and optional A4 print sheets.
-
-## 🤔 Why I Built This
-
-All the existing tools (Moxfield, MPCFill.com, etc.) were **clunky and slow** – too many mouse clicks to select one image.  
-I wanted a tool that lets you fly through a decklist with just the keyboard.  
-(MPCFill has higher‑quality pictures, but it takes forever to finish a full deck.)
-
-So I made MTG Art Picker: **fast navigation, minimal clicks, all in one place.**
-
----
+[Quick start](#quick-start) · [Preferred sets](#preferred-sets) · [Tokens](#tokens-and-game-aids) · [Downloads](#downloads-and-print-sheets) · [Shortcuts](#keyboard-shortcuts) · [Run from source](#run-from-source)
 
 ## Quick start
 
-1. Create a project in a new folder or browse to a folder containing `project.json`. Opening a v2 project makes backup copies of its original project and selection files.
-2. Paste one entry per line, such as `2x Arcane Signet`, or import a TXT or CSV decklist. The background scan counts each distinct card or token query once per set.
-3. Press **S** to choose sets and arrange priorities. Other sets remain available. If a filter removes every match, the app shows a warning and displays unfiltered results. Check any approximate name matches before choosing.
-4. Press **T** to review suggested tokens, such as `1/1 white Soldier with lifelink`. Quantities and pairings are suggestions. Check which tokens need to be in play together.
-5. Browse with the arrow keys and press **↓** to choose a printing. Selections are manual. Press **D** to export selected entries.
+I built MTG Art Picker so I could work through a whole deck with the arrow keys. In v3.0.0 you can rank your favorite sets once, then spend your time choosing between the prints you like.
+
+1. Create a project in a new folder. Paste a decklist with one card per line or import a TXT or CSV file.
+2. Press **S** to put your favorite sets first. The deck scan runs in the background, so you can start browsing while the counts fill in.
+3. Use **←** and **→** to browse. Press **↓** to save a printing and move on, or **Shift + ↓** to skip. You choose every printing yourself.
+4. Press **T** to review suggested tokens, then **V** to check the deck in a grid.
+5. Press **D** to download your selections. You can return later to finish the rest.
+
+<details>
+<summary>Try a five-card example or check the CSV format</summary>
+
+```text
+1 Merry, Warden of Isengard
+1 Pippin, Warden of Isengard
+1 Frodo, Adventurous Hobbit
+1 Sam, Loyal Attendant
+1 Gandalf the White
+```
+
+For CSV files, use `Name`, `Card name` or `Card` for the card name. The optional quantity column can be `Quantity`, `Qty` or `Count`. Quote names containing commas, for example `"Merry, Warden of Isengard",1` under `Name,Quantity`.
+
+</details>
+
+## Preferred sets
+
+Press **S** and turn on **2+ matches** to find sets that cover several entries in your deck. Each distinct card or token search counts once per set, even if you need ten copies. Search by [set name](https://scryfall.com/sets), tick the sets you like and drag them into order.
+
+![Preferred sets with Middle-earth search results, deck coverage counts and artwork priorities](docs/images/sets.png)
+
+With the order shown above, a printing from **The Lord of the Rings: Tales of Middle-earth** comes first, followed by **Tales of Middle-earth Commander**, then **Tales of Middle-earth Art Series**. All other sets remain available.
+
+- **Newest first** — Drag **Latest release** to the top of the artwork preferences. Set priority still comes first.
+- **Favorite frames first** — Move **Borderless**, **Full art**, **Extended art**, **Showcase** or **Traditional frame** above the date. Newer prints win ties.
+- **Fewer repeats** — Enable **Hide repeated artwork after ranking** to keep the highest-ranked printing for each illustration. Press **0** to see every printing again.
+
+If a filter hides every match, the picker warns you and shows unfiltered results for that entry. Check warnings for approximate names, digital-only prints and placeholder or low-resolution images before choosing. Press **O** to inspect a printing on Scryfall.
+
+## Compare artwork and flip cards
+
+Click **Pin** on the printings you want to keep in view. Press **C** to compare up to four side by side. Use **Toggle original resolution** to inspect details, then **View this printing** to return to the picker. Press **F** to see the reverse face of a double-faced card.
+
+![Side-by-side comparison of Gandalf the White collector numbers 732 and 442, with release dates and image dimensions](docs/images/compare.webp)
+
+## Tokens and game aids
+
+Press **T** to see which cards create each token. In the sample deck, Merry creates a **1/1 white Soldier with lifelink**, while both Sam and Pippin create **Food**. Frodo adds **The Ring** as a game aid.
+
+![Token manager showing suggested quantities, editable searches and the cards that create each token](docs/images/tokens.png)
+
+- Tick **Use** to include a token. Tick **Own** to leave it out even if **Use** is checked.
+- Edit the search or number of copies directly. Try `1/1 white Soldier with lifelink` for a specific token or `Aid: The Ring` for a game aid. If the app relaxes the search, check the stats and abilities.
+- Click **Refresh suggestions** if you opened the manager before the scan finished. Quantities are estimates. When you use **Suggest pairings**, check whether you’ll need both sides in play at once.
+- Click **Update token list**, then choose token artwork just as you would for a card. You can also favor matching token sets under **Preferred sets**.
+
+## Downloads and print sheets
+
+Press **D** to choose PNG or JPEG, set **1–8 download workers**, and customize filenames. The default is `{name} [{set} {number}]`. Enable the gallery or A4 sheets if you want them, then click **Download / resume**.
+
+<details>
+<summary>View download settings and filename options</summary>
+
+![Download options for file format, workers, filename fields, gallery and duplex printing](docs/images/export.png)
+
+</details>
+
+Look inside `DOWNLOADED IMAGES HERE` in your project folder.
+
+| File or folder | Contents |
+| --- | --- |
+| `Cards/` and `Tokens/` | Selected images, with reverse faces in each folder’s `Backs/` subfolder |
+| `Decklist.txt` and `Tokens.txt` | Lists of your selections |
+| `Gallery.html` | Optional local gallery. Keep it with the image folders. |
+| `Print sheets.pdf` | Optional A4 sheets with cutting guides and mirrored backs for duplex printing |
+| `Missing images.csv` | Unselected entries, failed downloads and image quality warnings |
+| `verified.json` | Records the files already verified so you can resume |
+
+**Interrupted download?** Keep the output folder and `verified.json` together. Reopen the project and run **Download / resume** with the same settings. The picker checks existing files and reuses verified copies.
+
+**Printing double-faced cards?** Enable mirrored back pages, print at actual size on A4 and flip on the long edge. Test one sheet for alignment before printing the deck.
+
+## Projects and offline use
+
+| Goal | How to do it |
+| --- | --- |
+| Update a deck | Open **Edit deck** to add or remove cards, or import a revised list. Unchanged entries keep their selections. |
+| Find unfinished cards | Press **Ctrl + F** to search, or choose **Unselected only** or **No preferred set match** in the sidebar. |
+| Try a different theme | Use **Duplicate project** to copy the deck, choices, preferences and database into a new folder. Existing exports stay in the original project. |
+| Rename a project | Change the display name from the **Project** menu. The folder stays in place. |
+| Reopen an older project | Browse to the folder containing `project.json`. Opening a v2 project creates `.v2.bak` backups of the original project and selection files. |
+
+Each project keeps its own image cache and SQLite database. Large decks may also download a compressed Scryfall catalog on the first scan. Open **Cache** to preload 0–20 upcoming cards, limit disk usage or reuse images from recent projects whose folders are still available.
+
+**Going offline?** Let the scan finish and open the images you’ll need while connected. Offline mode can only show cached results and images. Reconnect and press **R** to retry a missing entry.
+
+**Cleaning up after a download?** Keep `project.json` and `selections.json` to revisit your picks. Use **Cache** to clear images, the catalog or saved lookups. This preserves finished downloads but reduces what you can open offline.
 
 ## Keyboard shortcuts
 
-| Keys | Action |
+| Key | Action |
 | --- | --- |
-| ← / → | Browse printings |
-| ↑ / ↓ | Previous entry / choose and advance |
-| Shift + ↓ | Skip this entry |
-| A / 0 | Preview the top-ranked printing / toggle all printings |
+| ← / → | Previous / next printing |
+| ↓ / ↑ | Choose and advance / return to the previous entry |
+| Shift + ↓ | Skip without choosing |
+| A / 0 | Preview the top-ranked print / toggle all printings |
 | S / T | Preferred sets / token manager |
-| Space / F | Fullscreen preview / flip |
-| C / V | Compare pinned printings / deck overview |
-| Ctrl + F / G | Find an entry / go to its number |
-| Ctrl + Z or U / Ctrl + Y | Undo / redo |
-| Backspace | Clear selection |
-| R / O | Retry / open on Scryfall |
-| D / ? | Download / help |
+| Space / F | Fullscreen preview / flip the card |
+| C / V | Compare printings / deck overview |
+| Ctrl + F / Esc | Search the deck / clear the focused search box |
+| G | Jump to an entry number |
+| Ctrl + Z or U | Undo |
+| Ctrl + Y | Redo |
+| Backspace | Clear the current selection |
+| R / O | Retry a lookup / open the printing on Scryfall |
+| D / ? | Download or resume / show help |
 
-## Projects and exports
+## Verify the Windows download
 
-Keep `project.json` and `selections.json` with your deck. The **Cache** panel controls offline mode, preloading and image reuse. Uncached cards require an internet connection. Large decks may download Scryfall's compressed catalogue into the project cache. Clearing the cache reduces offline coverage.
+Download the [checksum file](https://github.com/sk90y/mtg-art-picker/releases/latest/download/MTG-Art-Picker-Windows-x64.exe.sha256) for the same release as your executable. Run this command in PowerShell from the download folder.
 
-**Download** saves to `DOWNLOADED IMAGES HERE` in the project. Cards and tokens go into separate folders with their reverse faces in `Backs`. Keep `verified.json` to resume exports. Check `Missing images.csv` for unresolved entries or reduced image quality. For duplex sheets, print at actual size and flip on the long edge.
-
-## Earlier interface screenshots (v2)
-
-<img width="392" height="263" alt="image" src="https://github.com/user-attachments/assets/25164f8d-256a-4e42-a6e2-9c40a3c1ee2d" />
-<img width="844" height="677" alt="image" src="https://github.com/user-attachments/assets/6129ee66-0433-4386-a15f-f0dbf89d8961" />
-<img width="2298" height="1277" alt="image" src="https://github.com/user-attachments/assets/b9ceaaf4-0bde-46c2-9a4a-4f2e55ce682f" />
-<img width="2298" height="1277" alt="Screenshot 2026-02-26 184915" src="https://github.com/user-attachments/assets/14e1989e-7b79-4e81-b803-5497cc6c0452" />
-<img width="304" height="197" alt="Screenshot 2026-02-26 184945" src="https://github.com/user-attachments/assets/78227d1e-2f06-4c77-ba80-594ed978d1c5" />
-<img width="1142" height="670" alt="Screenshot 2026-02-26 185118" src="https://github.com/user-attachments/assets/a4779367-c0fb-4c25-9e4a-461e42bc1e2b" />
-
----
-
-# 🛠 Run From Source (Mac / Linux / Developers)
-
-If you’re on **Mac or Linux**, or you just want to run the Python script directly:
-
-Requirements:
-
-- Python 3.10+
-- PySide6
-- requests
-
-```bash
-pip install PySide6 requests
+```powershell
+Get-FileHash .\MTG-Art-Picker-Windows-x64.exe -Algorithm SHA256
 ```
 
-Run:
+Compare the full hash with the value in the checksum file. If they differ, download both files again from the [same release](https://github.com/sk90y/mtg-art-picker/releases).
+
+## Run from source
+
+For macOS, Linux or development on Windows, install [Python 3.10 or newer](https://www.python.org/downloads/). Run these commands from the folder containing [mtg_art_picker.py](mtg_art_picker.py).
 
 ```bash
+python -m pip install PySide6 requests
 python mtg_art_picker.py
 ```
 
----
+Use `python3` if that is how your system launches Python.
 
-## ⚠ Disclaimer
+## Feedback and contributions
 
-This tool is a **hobbyist project** created for **personal, non-commercial use only**. It is intended to help Magic: The Gathering enthusiasts create proxies for **personal playtesting, cube design, or custom decks** – not for profit, mass production, or any commercial activity.
+[Report a bug or suggest a feature](https://github.com/sk90y/mtg-art-picker/issues). For search problems, include the exact card or token query, your filters and the app version. Pull requests are welcome. I maintain this project in my spare time.
 
-**You may NOT use this tool to:**
+## Personal use and credits
 
-- Produce counterfeit cards for sale or trade
-- Mass‑print cards for commercial purposes
-- Distribute downloaded images in a way that infringes on Wizards of the Coast’s or artists’ rights
+MTG Art Picker is an unofficial hobby project for personal, non-commercial use, including playtesting, cube design and custom decks. Do not produce counterfeits for sale or trade, mass-print cards commercially or redistribute images in ways that infringe the rights of Wizards of the Coast or the artists.
 
-All card data and images are provided by the [Scryfall API](https://scryfall.com/docs/api). This project is **unofficial** and **not affiliated with Wizards of the Coast** or Scryfall in any way. The artwork belongs to its respective copyright holders. By using this tool, you agree to respect intellectual property rights and use the downloaded images solely for personal, non‑commercial purposes.
-
----
-
-## 🤝 Contributing / Contact
-
-I’m not committed to long‑term support, but I’ll tinker with this project as time allows.
-If you’d like to help out, report a bug, or suggest a feature, feel free to:
-
-Open a GitHub Issue
-
-Pull requests are welcome – let’s make this tool even better together!
+Card data and images come from the [Scryfall API](https://scryfall.com/docs/api). Artwork belongs to its respective copyright holders. This project is unaffiliated with Wizards of the Coast and Scryfall.
